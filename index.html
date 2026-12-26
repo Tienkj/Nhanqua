@@ -1,64 +1,263 @@
+
 <!DOCTYPE html>
-<html>
-	<title>(ง ͡ʘ ͜ʖ ͡ʘ)ง</title>
-	<head>
-		<link rel="stylesheet" href="style.css">
-		<meta name="viewport" content="width=device-width">
-		
-		<script>
-		function play() {
-    		var audio = document.getElementById("audio");
-        	audio.play();
-		};
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#100d24">
+    <title>Hộp quà bí mật 🎁</title>
 
-		function pic() {
-			document.getElementById("theimg").style.display = "block";
-			document.getElementById("main").style.display = "none";
-			document.body.style.background = "black";
-		};
+    <style>
+        /* Thiết lập chung */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-		function refresh() {
-			document.getElementById("refresh").style.display = "block";
-		};
+        [hidden] {
+            display: none !important;
+        }
 
-		function fullscreen() {
-			var fs = document.documentElement;
-			if (fs.requestFullscreen) {
-				fs.requestFullscreen();
-			} else if (fs.mozRequestFullScreen) {
-				fs.mozRequestFullScreen();
-			} else if (fs.webkitRequestFullscreen) {
-				fs.webkitRequestFullscreen();
-			}	
-		};
-		</script>
-	</head>
+        body {
+            min-height: 100vh;
+            min-height: 100svh;
+            font-family: Arial, Helvetica, sans-serif;
+            background: radial-gradient(circle, #30205a, #100d24 75%);
+            color: white;
+            overflow: hidden;
+        }
 
-	<div id="theimg" style="display: none;">
-		<img src="scare.jpg">
-	</div>
+        /* Màn hình nhận quà */
+        .man-hinh-chinh {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+            gap: 24px;
+        }
 
-	<div id="main">
-		<br><br><br><br><br><br>
-		<h1 style="text-align:center;">Hello!<br>Welcome to Ree's website!</h1>
-		<p style="text-align:center;"><u>What is this all about?</u><br>This is just basically a playground for me to
-		practice writing HTML-based scripts.<br><br>Don't expect much for now! Below is my first script which uses the three<br>
-		basic programming languages <i>(HTML, CSS, JavaScript).</i></p>
+        .tieu-de {
+            font-size: clamp(25px, 5vw, 40px);
+            line-height: 1.3;
+        }
 
-		<div id="click">
-			<input type="button" value="click to browse" onclick="play(); setTimeout(pic, 360); setTimeout(fullscreen, 360); setTimeout(refresh, 3000);">
-		</div>
+        .mo-ta {
+            font-size: clamp(14px, 3vw, 18px);
+            color: #d8cfff;
+            max-width: 500px;
+            line-height: 1.6;
+        }
 
-		<audio id="audio" src="scream2.mp3"></audio>
-		<!--https://cdn.hipwallpaper.com/i/25/8/LH1ZXE.jpg-->
-		
-		<div class="bot">
-			<p>© Reeman</p>
-		</div>
-	</div>
+        /* Hộp quà GIF */
+        .hop-qua {
+            width: min(65vw, 260px);
+            height: auto;
+            object-fit: contain;
+            animation: nhap-nhay 1.4s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px #a77cff);
+        }
 
-	<div class="bot" id="refresh" style="display: none;">
-		<p><b>༼ ͡° ͜ʖ ͡° ༽<br>Refresh the page to restart</b></p>
-	</div>
+        @keyframes nhap-nhay {
+            0%, 100% {
+                transform: scale(1) rotate(-3deg);
+            }
+            50% {
+                transform: scale(1.12) rotate(3deg);
+            }
+        }
 
+        /* Nút nhận quà */
+        .nut-nhan-qua {
+            border: none;
+            border-radius: 50px;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #ff66c4, #925cff);
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 25px #a34eff66;
+            transition: transform 0.2s, filter 0.2s;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .nut-nhan-qua:hover {
+            transform: scale(1.08);
+            filter: brightness(1.15);
+        }
+
+        .nut-nhan-qua:active {
+            transform: scale(0.95);
+        }
+
+        /* Màn hình jumpscare */
+        .man-hinh-jumpscare {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .anh-jumpscare {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            animation: xuat-hien 0.45s ease-out;
+        }
+
+        @keyframes xuat-hien {
+            0% {
+                transform: scale(0.2);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Thông báo tải lại */
+        .thong-bao {
+            position: fixed;
+            z-index: 101;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            text-align: center;
+            padding: 16px;
+            color: white;
+            font-size: 16px;
+            background: #000b;
+            border-radius: 12px;
+        }
+
+        /* Hỗ trợ thiết bị ít chuyển động */
+        @media (prefers-reduced-motion: reduce) {
+            .hop-qua,
+            .anh-jumpscare {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Màn hình nhận quà -->
+    <main class="man-hinh-chinh" id="manHinhChinh">
+
+        <h1 class="tieu-de">
+            🎁 Một món quà dành cho bạn!
+        </h1>
+
+        <p class="mo-ta">
+            Có một món quà bí mật đang chờ bạn.
+            Hãy nhấn nút bên dưới để mở nhé!
+        </p>
+
+        <!-- GIF hộp quà -->
+        <img
+            class="hop-qua"
+            src="hopqua.gif"
+            alt="Hộp quà bí mật"
+        >
+
+        <!-- Nút nhận quà -->
+        <button
+            class="nut-nhan-qua"
+            id="nutNhanQua"
+            type="button"
+        >
+            🎁 Bấm vào đây để nhận quà
+        </button>
+
+    </main>
+
+    <!-- Màn hình jumpscare -->
+    <section
+        class="man-hinh-jumpscare"
+        id="manHinhJumpscare"
+        hidden
+        aria-label="Màn hình bất ngờ"
+    >
+        <img
+            class="anh-jumpscare"
+            src="scare.jpg"
+            alt="Hình ảnh bất ngờ"
+        >
+    </section>
+
+    <!-- Âm thanh -->
+    <audio
+        id="amThanh"
+        src="scream2.mp3"
+        preload="auto"
+    ></audio>
+
+    <!-- Thông báo tải lại -->
+    <div class="thong-bao" id="thongBao" hidden>
+        ༼ ͡° ͜ʖ ͡° ༽
+        <br>
+        Tải lại trang để bắt đầu lại nhé!
+    </div>
+
+    <script>
+        // Lấy các thành phần trên trang
+        const nutNhanQua = document.getElementById("nutNhanQua");
+        const manHinhChinh = document.getElementById("manHinhChinh");
+        const manHinhJumpscare = document.getElementById("manHinhJumpscare");
+        const amThanh = document.getElementById("amThanh");
+        const thongBao = document.getElementById("thongBao");
+
+        // Xử lý khi người dùng nhấn nhận quà
+        nutNhanQua.addEventListener("click", function () {
+
+            // Phát âm thanh
+            amThanh.volume = 0.55;
+            amThanh.currentTime = 0;
+
+            const ketQuaPhat = amThanh.play();
+
+            // Tránh lỗi nếu trình duyệt không cho phát âm thanh
+            if (ketQuaPhat) {
+                ketQuaPhat.catch(function () {
+                    console.log("Trình duyệt không cho phép phát âm thanh.");
+                });
+            }
+
+            // Yêu cầu chế độ toàn màn hình
+            const trang = document.documentElement;
+
+            if (trang.requestFullscreen) {
+                trang.requestFullscreen().catch(function () {});
+            }
+
+            // Chuyển sang màn hình jumpscare
+            setTimeout(function () {
+                manHinhChinh.hidden = true;
+                manHinhJumpscare.hidden = false;
+                document.body.style.background = "black";
+            }, 350);
+
+            // Hiện thông báo tải lại sau 3 giây
+            setTimeout(function () {
+                thongBao.hidden = false;
+            }, 3000);
+
+            // Không cho nhấn nút nhiều lần
+            nutNhanQua.disabled = true;
+        });
+    </script>
+
+</body>
 </html>
