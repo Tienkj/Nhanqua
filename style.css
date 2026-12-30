@@ -1,77 +1,112 @@
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&display=swap");
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
 body {
-	background-color: #48968a;
+    min-height: 100vh;
+    font-family: "Baloo 2", system-ui, sans-serif;
+    text-align: center;
+    color: #fff8ec;
+    /* giấy gói quà chấm bi */
+    background:
+        radial-gradient(#ffffff1f 3px, transparent 4px) 0 0 / 34px 34px,
+        #b3123f;
 }
 
-h1	{
-	color: white;
-	font-family: verdana;
-}	
-	
-h2	{
-	color: white;
-	font-family: verdana;
+#main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px;
 }
 
-p	{
-	color: white;
-	font-family: verdana;
+.hop-qua {
+    width: min(220px, 60vw);
+    aspect-ratio: 1;
+    padding: 14px;
+    background: #fff8ec;
+    border: 6px solid #ffc83d;
+    border-radius: 50%;
+    animation: lac 2.4s ease-in-out infinite;
 }
 
-img {
-	height: 100%;
-	width: 100%;
-	z-index: 5;
+.hop-qua img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
 }
 
-input {
-  background-color: #5FB2A5;
-  border: 2px;
-  color: White;
-  padding: 15px 32px;
-  text-align: center;
-  font-family: Tahoma, Geneva, sans-serif;
-  text-decoration: none;
-  display: inline-block;
-  font-size: 25px;
-  font-weight: bold;
-  border-radius: 6px;
+h1 {
+    margin: 22px 0 14px;
+    max-width: 420px;
+    font-size: clamp(1.4rem, 6vw, 2rem);
+    line-height: 1.25;
+    text-wrap: balance;
+    text-shadow: 0 3px 0 #6d0825;
 }
 
-input:hover {
-	background-color: #79bfb4;
-	border: 2px;
-	color: White;
-	padding: 15px 32px;
-	text-align: center;
-	font-family: Tahoma, Geneva, sans-serif;
-	text-decoration: none;
-	display: inline-block;
-	font-size: 25px;
-	font-weight: bold;
-	border-radius: 6px;
+.gioi-thieu {
+    max-width: 380px;
+    padding: 14px 18px;
+    background: #fff8ec;
+    color: #5a0a22;
+    border-radius: 18px;
+    line-height: 1.6;
 }
 
-input:active {
-	background-color: #3f8277;
-	border: 2px;
-	color: White;
-	padding: 15px 32px;
-	text-align: center;
-	font-family: Tahoma, Geneva, sans-serif;
-	text-decoration: none;
-	display: inline-block;
-	font-size: 25px;
-	font-weight: bold;
-	border-radius: 6px;
+.gioi-thieu u { text-decoration: none; font-weight: 800; }
+
+#click { width: 100%; max-width: 380px; margin-top: 24px; }
+
+#nutNhanQua {
+    width: 100%;
+    padding: 16px 12px;
+    font: 800 1.05rem "Baloo 2", system-ui, sans-serif;
+    color: #5a0a22;
+    background: #ffc83d;
+    border: 0;
+    border-radius: 999px;
+    box-shadow: 0 6px 0 #b97f00;
+    cursor: pointer;
 }
 
-#click	{
-	text-align:center;
-	font-family:Tahoma, Geneva, sans-serif
-	}
+#nutNhanQua:active { transform: translateY(5px); box-shadow: 0 1px 0 #b97f00; }
+#nutNhanQua:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+#nutNhanQua:disabled { opacity: .7; cursor: default; }
 
-.bot	{
-	position:center;
-	bottom:0;
-	text-align:center
+#main .bot { margin-top: 28px; font-size: .85rem; opacity: .8; }
+
+/* Màn hình sau khi mở quà */
+#theimg {
+    position: fixed;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+}
+
+#theimg img { width: 100%; height: 100%; object-fit: contain; }
+
+#refresh {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    z-index: 2;
+    text-shadow: 0 0 6px #000, 0 0 6px #000;
+}
+
+@keyframes lac {
+    0%, 60%, 100% { transform: rotate(0); }
+    68% { transform: rotate(-7deg); }
+    76% { transform: rotate(7deg); }
+    84% { transform: rotate(-4deg); }
+    92% { transform: rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hop-qua { animation: none; }
 }
